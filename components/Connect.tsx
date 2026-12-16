@@ -1,0 +1,47 @@
+import Image from "next/image";
+import { site, wa, WA_BOOK } from "@/lib/site";
+
+const ways = [
+  { cap: "Consultations", title: "See him in person", text: `Appointments at ${site.clinic}. WhatsApp or call ${site.phoneDisplay}.`, go: "Book on WhatsApp ↗", href: WA_BOOK },
+  { cap: "Speaking", title: "Invite him to speak", text: "Conference talks, medical education sessions and public health events.", go: "Invite on WhatsApp ↗", href: wa("Hello, I would like to invite Dr Rahul Reddy to speak.") },
+  { cap: "Media", title: "Press and interviews", text: "Expert comment and interviews on men's health and male fertility.", go: "Enquire on WhatsApp ↗", href: wa("Hello, I have a media enquiry for Dr Rahul Reddy.") },
+];
+
+export default function Connect() {
+  return (
+    <section className="cn" id="connect">
+      <div className="wrap">
+        <div className="cap fd" style={{ color: "var(--gold)" }}>Connect</div>
+        <a className="bigl fd" href={wa("Hello Dr Rahul Reddy,")} target="_blank" rel="noopener">
+          Let&apos;s
+          <br />
+          talk <i>with Dr Rahul</i>
+        </a>
+        <Image className="cnimg" src="/img/folded.webp" alt="Dr Rahul Reddy G, arms folded" width={962} height={1340} sizes="(max-width: 860px) 80vw, 40vw" />
+        <div className="ways">
+          {ways.map((w) => (
+            <a key={w.cap} href={w.href} target="_blank" rel="noopener" className="fd">
+              <div className="cap">{w.cap}</div>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+              <div className="go">{w.go}</div>
+            </a>
+          ))}
+        </div>
+        <footer>
+          <div className="f1">
+            <span className="logo"><i>dr.</i>Rahul Reddy</span>
+            <span>{site.name} · {site.credentials} · {site.registration}</span>
+          </div>
+          <div className="f2">
+            <span>Information about the doctor, not medical advice.</span>
+            <span>© {new Date().getFullYear()} {site.name}</span>
+            <a className="pw" href={site.poweredBy.href} target="_blank" rel="noopener">
+              Powered by <b>{site.poweredBy.label}</b>
+            </a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  );
+}
