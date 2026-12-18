@@ -373,3 +373,23 @@ footer .f2{padding-top:14px;border-top:1px solid rgba(30,62,72,.6)}
 /* ---------- Hero ---------- */
 .hero .name .w1{position:relative}
 .hero .name .dr{left:-.12em;top:-.34em}
+
+/* ── Premium CTA kit (Dec 2026): gold editorial links with arrow-launch chips ── */
+@keyframes rr-launch { 0% { transform: translate(0, 0); } 45% { transform: translate(14px, -14px); } 45.1% { transform: translate(-14px, 14px); } 100% { transform: translate(0, 0); } }
+.nr{display:flex;align-items:center;gap:22px}
+.goc{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid currentColor;overflow:hidden;vertical-align:middle;margin-left:8px;transition:background .35s,color .35s,border-color .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.goc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nr .nr-wa{display:inline-flex;align-items:center;padding:6px 6px 6px 16px;border:1px solid rgba(226,199,149,.45);border-radius:999px;transition:background .35s,color .35s,box-shadow .35s}
+.nr .nr-wa::after{display:none}
+.nr .nr-wa .goc{width:26px;height:26px;margin-left:10px;background:var(--gold);color:var(--night);border-color:var(--gold)}
+.nr .nr-wa:hover{background:var(--gold);color:var(--night);box-shadow:0 0 0 5px rgba(201,164,106,.18),0 12px 28px -12px rgba(201,164,106,.7)}
+.nr .nr-wa:hover .goc{background:var(--night);color:var(--gold);border-color:var(--night)}
+.ways .go{display:inline-flex;align-items:center;position:relative;padding-bottom:4px}
+.ways .go::after{content:"";position:absolute;left:0;right:38px;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s}
+.ways a:hover .go::after{transform:scaleX(1);transform-origin:left}
+.ways a:hover .goc,.nr .nr-wa:hover .goc{transform:scale(1.08)}
+.ways a:hover .goc{background:var(--gold2);color:var(--night);border-color:var(--gold2)}
+.ways a:hover .goc svg,.nr .nr-wa:hover .goc svg{animation:rr-launch .6s cubic-bezier(.65,0,.35,1)}
+@media(min-width:861px){.ways{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:860px){.nr{gap:14px}}
+@media(prefers-reduced-motion:reduce){.goc svg{animation:none!important}}

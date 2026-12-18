@@ -1,4 +1,4 @@
-import { WA_BOOK } from "@/lib/site";
+import { WA_BOOK, site } from "@/lib/site";
 
 export default function Nav() {
   return (
@@ -14,8 +14,9 @@ export default function Nav() {
           <i>dr.</i>Rahul Reddy
         </a>
         <div className="nr cap">
-          <a href={WA_BOOK} target="_blank" rel="noopener">
-            WhatsApp ↗
+          <a className="nr-call" href={`tel:${site.phoneTel}`}>Call</a>
+          <a className="nr-wa" href={WA_BOOK} target="_blank" rel="noopener">
+            WhatsApp <span className="goc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
           </a>
         </div>
       </div>

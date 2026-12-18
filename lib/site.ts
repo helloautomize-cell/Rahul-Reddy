@@ -6,6 +6,7 @@ export const site = {
   registration: "TSMC Reg. No. 58330",
   clinic: "Androcare, Road No. 70, Jubilee Hills, Hyderabad",
   phoneDisplay: "+91 83328 50090",
+  phoneTel: "+918332850090",
   whatsappNumber: "918332850090",
   poweredBy: { label: "Automize Media Labs", href: "https://www.automizemedialabs.com/" },
 };
