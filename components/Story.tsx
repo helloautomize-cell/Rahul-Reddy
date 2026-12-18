@@ -1,23 +1,18 @@
 import Image from "next/image";
-
-const chapters = [
-  { n: "I", title: "The question", text: "Many men wait years before speaking to anyone about fertility or sexual health, unsure which doctor to see. He built his working life around closing that gap." },
-  { n: "II", title: "The training", text: "Medicine in Gulbarga, surgery in Chidambaram, DNB training at Apollo Hyderabad, then a fellowship in andrology in Bangalore. Each step narrowed the focus." },
-  { n: "III", title: "The practice", text: "In 2014 he founded Androcare in Jubilee Hills. He still sees each patient and performs each procedure himself, in English or Telugu." },
-];
+import { chapters } from "@/lib/data";
 
 export default function Story() {
   return (
-    <section className="ivory" id="story">
+    <section className="ivory" id="story" aria-labelledby="story-heading">
       <div className="wrap">
         <div className="cap fd">His story</div>
-        <p className="big fd">
+        <h2 className="big fd" id="story-heading">
           A surgeon who chose <em>one subject</em>{" "}
           <span className="pill"><Image src="/img/hands.webp" alt="" width={1600} height={900} sizes="120px" style={{ objectPosition: "50% 45%" }} /></span>{" "}
           and gave it twenty years: the health of men, <em>and the families</em>{" "}
           <span className="pill"><Image src="/img/consult.webp" alt="" width={1536} height={1024} sizes="120px" style={{ objectPosition: "60% 30%" }} /></span>{" "}
           they hope to build.
-        </p>
+        </h2>
         <div className="split">
           <figure className="pf2 fd">
             <Image src="/img/profile.webp" alt="Dr Rahul Reddy G in profile, looking towards the window light" fill sizes="(max-width: 860px) 100vw, 40vw" />

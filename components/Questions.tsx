@@ -5,12 +5,12 @@ import { WhatsAppIcon } from "./Icons";
 
 export default function Questions() {
   return (
-    <section className="ask" id="ask">
+    <section className="ask" id="ask" aria-labelledby="ask-heading">
       <div className="wrap">
         <div className="hd">
           <div>
             <div className="cap fd" style={{ color: "var(--gold)" }}>Questions men ask him</div>
-            <h2 className="fd" style={{ marginTop: 18 }}>The hardest part is <em>the first question</em>.</h2>
+            <h2 className="fd" id="ask-heading" style={{ marginTop: 18 }}>The hardest part is <em>the first question</em>.</h2>
           </div>
           <p className="fd">Many men wait years before asking. These are the questions he hears most often before a first visit. You can send yours privately on WhatsApp.</p>
         </div>

@@ -96,3 +96,9 @@ export const beyond = [
   { label: "Speaker", title: "Best Paper Presentation", text: "Recognised for his research presentation at the South Asian Society for Sexual Medicine." },
   { label: "Member", title: "Six professional societies", text: "Connected to national and international research and guidelines.", tags: ["USI", "SZUSI", "APUS", "ASI", "ISSM", "SASSM"] },
 ];
+
+export const chapters = [
+  { n: "I", title: "The question", text: "Many men wait years before speaking to anyone about fertility or sexual health, unsure which doctor to see. He built his working life around closing that gap." },
+  { n: "II", title: "The training", text: "Medicine in Gulbarga, surgery in Chidambaram, DNB training at Apollo Hyderabad, then a fellowship in andrology in Bangalore. Each step narrowed the focus." },
+  { n: "III", title: "The practice", text: "In 2014 he founded Androcare in Jubilee Hills. He still sees each patient and performs each procedure himself, in English or Telugu." },
+];

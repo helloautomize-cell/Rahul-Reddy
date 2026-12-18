@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { useReducedMotion, useScrollProgress } from "@/hooks/useScrollProgress";
 import { awards, awardTallies } from "@/lib/data";
 import { Laurel } from "./Icons";
 
@@ -11,6 +11,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export default function Honours() {
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
+  const reducedMotion = useReducedMotion();
   useScrollProgress(ref, (p) => {
     ref.current?.style.setProperty("--p", p.toFixed(4));
     const i = Math.min(N - 1, Math.max(0, Math.floor(p * N * 0.999)));
@@ -18,11 +19,11 @@ export default function Honours() {
   });
 
   return (
-    <section className="aw" id="recognition" ref={ref}>
+    <section className="aw" id="recognition" ref={ref} aria-labelledby="recognition-heading">
       <div className="st">
         <div className="lead">
           <div className="cap">Recognition</div>
-          <h2 className="awh">
+          <h2 className="awh" id="recognition-heading">
             <b>15</b>
             <span>
               honours
@@ -44,14 +45,16 @@ export default function Honours() {
           {awards.map((a, k) => {
             const d = k - active;
             const style: React.CSSProperties & Record<"--s", number> =
-              d < 0
-                ? { transform: "translateY(-108%)", opacity: 0, zIndex: N - k, "--s": 0 }
-                : {
-                    transform: `translateY(${Math.min(d, 2) * 16}px) scale(${1 - Math.min(d, 2) * 0.04})`,
-                    opacity: d <= 2 ? 1 : 0,
-                    zIndex: N - k,
-                    "--s": Math.min(d, 2) * 0.3,
-                  };
+              reducedMotion
+                ? { "--s": 0 }
+                : d < 0
+                  ? { transform: "translateY(-108%)", opacity: 0, zIndex: N - k, "--s": 0 }
+                  : {
+                      transform: `translateY(${Math.min(d, 2) * 16}px) scale(${1 - Math.min(d, 2) * 0.04})`,
+                      opacity: d <= 2 ? 1 : 0,
+                      zIndex: N - k,
+                      "--s": Math.min(d, 2) * 0.3,
+                    };
             return (
               <article className={`card${a.clinic ? " gold" : ""}`} key={k} style={style} aria-hidden={d !== 0}>
                 <div className="tx">
@@ -81,6 +84,12 @@ export default function Honours() {
             );
           })}
         </div>
+
+        <ul className="sr-only">
+          {awards.map((a, k) => (
+            <li key={`${a.title}-${k}`}>{`${a.year}: ${a.title}, ${a.body}, ${a.tag}`}</li>
+          ))}
+        </ul>
 
         <div className="dial" aria-hidden="true">
           <ol style={{ transform: `translateY(${-active * 44 - 22}px)` }}>

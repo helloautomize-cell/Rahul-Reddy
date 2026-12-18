@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { services, beyond, type Service } from "@/lib/data";
 import { wa } from "@/lib/site";
+import { prefersReducedMotion } from "@/hooks/useScrollProgress";
 import { WhatsAppIcon } from "./Icons";
 
 function Panel({ x }: { x: Service }) {
@@ -38,42 +39,53 @@ export default function Work() {
     setActive(i);
     // On phones the illustration opens right under the tapped item; bring it into view.
     if (fromTap && !isDesktop()) {
-      requestAnimationFrame(() => btns.current[i]?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      requestAnimationFrame(() => btns.current[i]?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" }));
     }
   };
 
   return (
-    <section className="wk" id="work">
+    <section className="wk" id="work" aria-labelledby="work-heading">
       <div className="wrap">
         <div className="cap fd">His work</div>
-        <p className="big fd" style={{ maxWidth: "18ch" }}>
+        <h2 className="big fd" id="work-heading" style={{ maxWidth: "18ch" }}>
           Five areas, <em>one specialist</em>, so nothing falls between departments.
-        </p>
+        </h2>
         <div className="wkg">
-          <div className="tabs" role="tablist">
+          <div className="tabs" aria-label="Service areas">
             {services.map((x, i) => (
               <div key={x.name} className="tabi">
                 <button
+                  type="button"
+                  id={`service-trigger-${i}`}
                   ref={(el) => { btns.current[i] = el; }}
-                  role="tab"
-                  aria-selected={i === active}
+                  aria-expanded={i === active}
+                  aria-controls={`service-panel-${i} service-panel-desktop`}
                   className={i === active ? "on" : undefined}
                   onClick={() => choose(i, true)}
                   onPointerEnter={() => isDesktop() && window.matchMedia("(hover: hover)").matches && setActive(i)}
                 >
-                  <span className="n">0{i + 1}</span>
+                  <span className="n" aria-hidden="true">0{i + 1}</span>
                   <span className="t">{x.name}</span>
-                  <span className="a">{i === active ? "→" : "+"}</span>
+                  <span className="a" aria-hidden="true">{i === active ? "→" : "+"}</span>
                 </button>
-                {i === active && (
-                  <div className="panel panel-m" role="tabpanel">
-                    <Panel x={x} key={x.art} />
-                  </div>
-                )}
+                <div
+                  id={`service-panel-${i}`}
+                  className="panel panel-m"
+                  role="region"
+                  aria-labelledby={`service-trigger-${i}`}
+                  hidden={i !== active}
+                >
+                  <Panel x={x} key={x.art} />
+                </div>
               </div>
             ))}
           </div>
-          <div className="panel panel-d" role="tabpanel">
+          <div
+            id="service-panel-desktop"
+            className="panel panel-d"
+            role="region"
+            aria-labelledby={`service-trigger-${active}`}
+          >
             <Panel x={services[active]} key={services[active].art} />
           </div>
         </div>

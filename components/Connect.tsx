@@ -10,9 +10,10 @@ const ways = [
 
 export default function Connect() {
   return (
-    <section className="cn" id="connect">
+    <section className="cn" id="connect" aria-labelledby="connect-heading">
       <div className="wrap">
         <div className="cap fd" style={{ color: "var(--gold)" }}>Connect</div>
+        <h2 className="sr-only" id="connect-heading">Connect with Dr Rahul Reddy</h2>
         <a className="bigl fd" href={wa("Hello Dr Rahul Reddy,")} target="_blank" rel="noopener">
           Let&apos;s
           <br />
@@ -29,7 +30,7 @@ export default function Connect() {
             </a>
           ))}
         </div>
-        <footer>
+        <footer role="contentinfo">
           <div className="f1">
             <span className="logo"><i>dr.</i>Rahul Reddy</span>
             <span>{site.name} · {site.credentials} · {site.registration}</span>

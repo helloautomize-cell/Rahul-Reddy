@@ -2,7 +2,7 @@ import { WA_BOOK, site } from "@/lib/site";
 
 export default function Nav() {
   return (
-    <nav className="nav">
+    <nav className="nav" aria-label="Primary">
       <div className="wrap">
         <div className="nl cap">
           <a href="#story">Story</a>

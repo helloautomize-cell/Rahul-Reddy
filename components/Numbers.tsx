@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { useReducedMotion, useScrollProgress } from "@/hooks/useScrollProgress";
 import { numbers } from "@/lib/data";
 
 export default function Numbers() {
   const ref = useRef<HTMLElement>(null);
   const row = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
   useScrollProgress(ref, (p) => ref.current?.style.setProperty("--p", p.toFixed(4)));
   useEffect(() => {
     const setD = () => row.current?.style.setProperty("--d", `${Math.max(0, (row.current?.scrollWidth ?? 0) - window.innerWidth)}px`);
@@ -16,12 +17,16 @@ export default function Numbers() {
     return () => { window.removeEventListener("resize", setD); window.removeEventListener("load", setD); };
   }, []);
   return (
-    <section className="hz" id="numbers" ref={ref}>
+    <section className="hz" id="numbers" ref={ref} aria-labelledby="numbers-heading">
       <div className="st">
-        <div className="row" ref={row}>
+        <div
+          className="row"
+          ref={row}
+          {...(reducedMotion ? { role: "region", tabIndex: 0, "aria-label": "Procedure experience figures" } : {})}
+        >
           <div className="intro">
             <div className="cap" style={{ color: "var(--bronze)" }}>By his own hands</div>
-            <h2>The work, <em>counted</em>.</h2>
+            <h2 id="numbers-heading">The work, <em>counted</em>.</h2>
             <p>Procedures he has performed himself. They describe experience, not a promise of any result.</p>
           </div>
           {numbers.map((x, i) => (

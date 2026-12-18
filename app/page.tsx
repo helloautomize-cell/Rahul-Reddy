@@ -11,15 +11,15 @@ import Work from "@/components/Work";
 import Questions from "@/components/Questions";
 import Connect from "@/components/Connect";
 import WhatsAppFab from "@/components/WhatsAppFab";
-import Cursor from "@/components/Cursor";
 import Reveal from "@/components/Reveal";
 
 export default function Home() {
   return (
     <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <Loader />
       <Nav />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <Precision />
         <Story />
@@ -32,7 +32,6 @@ export default function Home() {
         <Connect />
       </main>
       <WhatsAppFab />
-      <Cursor />
       <Reveal />
     </>
   );

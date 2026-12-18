@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { useReducedMotion, useScrollProgress } from "@/hooks/useScrollProgress";
 import { cities, route, stops, type CityKey } from "@/lib/data";
 
 /* Project longitude / latitude onto a 520 × 620 drawing. */
@@ -22,6 +22,7 @@ export default function Journey() {
   const dot = useRef<SVGCircleElement>(null);
   const lens = useRef<number[]>([]);
   const [si, setSi] = useState(0);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     lens.current = segRefs.current.map((s) => s?.getTotalLength() ?? 0);
@@ -33,14 +34,24 @@ export default function Journey() {
   }, []);
 
   useScrollProgress(ref, (p) => {
+    const L = lens.current;
+    if (!L.length) return;
+    if (reducedMotion) {
+      segRefs.current.forEach((s) => s && (s.style.strokeDashoffset = "0"));
+      const last = segRefs.current[segRefs.current.length - 1];
+      if (last && dot.current) {
+        const pt = last.getPointAtLength(L[L.length - 1]);
+        dot.current.setAttribute("cx", String(pt.x));
+        dot.current.setAttribute("cy", String(pt.y));
+      }
+      return;
+    }
     const f = p * (stops.length - 1) * 1.08;
     const next = Math.min(stops.length - 1, Math.floor(f + 0.5));
     setSi((c) => (c === next ? c : next));
     const k0 = Math.min(stops.length - 1, Math.floor(f));
     const k1 = Math.min(stops.length - 1, k0 + 1);
     const r = stops[k0].leg + (stops[k1].leg - stops[k0].leg) * Math.min(1, f - k0);
-    const L = lens.current;
-    if (!L.length) return;
     segRefs.current.forEach((s, i) => s && (s.style.strokeDashoffset = String(L[i] * (1 - Math.min(1, Math.max(0, r - i))))));
     const li = Math.min(3, Math.floor(r));
     const seg = segRefs.current[li];
@@ -55,29 +66,50 @@ export default function Journey() {
   const seen = new Set(stops.slice(0, si + 1).map((x) => x.city));
 
   return (
-    <section className="jm" id="journey" ref={ref}>
+    <section className="jm" id="journey" ref={ref} aria-labelledby="journey-heading">
       <div className="st">
         <div className="jtx">
           <div className="cap">Journey</div>
-          <h2>From Gulbarga <em>to Jubilee Hills</em>.</h2>
-          <div className="stop">
-            <div className="y" key={`y${si}`} aria-label={s.year}>
-              {[...s.year].map((c, j) => (
-                <span key={j} style={{ animationDelay: `${j * 45}ms` }}>{c}</span>
+          <h2 id="journey-heading">From Gulbarga <em>to Jubilee Hills</em>.</h2>
+          {reducedMotion ? (
+            <ol className="stop-static">
+              {stops.map((stop) => (
+                <li key={`${stop.year}-${stop.title}`}>
+                  <b>{stop.year}</b>
+                  <h3>{stop.title}</h3>
+                  <div className="pl">{stop.place}</div>
+                  <p>{stop.text}</p>
+                </li>
               ))}
-            </div>
-            <div className="sw" key={`t${si}`}>
-              <h3>{s.title}</h3>
-              <div className="pl">{s.place}</div>
-              <p>{s.text}</p>
-            </div>
-            <div className="pips">
-              {stops.map((_, k) => <i key={k} className={k === si ? "on" : undefined} />)}
-            </div>
-          </div>
+            </ol>
+          ) : (
+            <>
+              <div className="stop">
+                <div className="y" key={`y${si}`} aria-label={s.year}>
+                  {[...s.year].map((c, j) => (
+                    <span key={j} style={{ animationDelay: `${j * 45}ms` }}>{c}</span>
+                  ))}
+                </div>
+                <div className="sw" key={`t${si}`}>
+                  <h3>{s.title}</h3>
+                  <div className="pl">{s.place}</div>
+                  <p>{s.text}</p>
+                </div>
+                <div className="pips" aria-hidden="true">
+                  {stops.map((_, k) => <i key={k} className={k === si ? "on" : undefined} />)}
+                </div>
+              </div>
+              <ol className="sr-only">
+                {stops.map((stop) => (
+                  <li key={`${stop.year}-${stop.title}`}>{`${stop.year}: ${stop.title}, ${stop.place}. ${stop.text}`}</li>
+                ))}
+              </ol>
+            </>
+          )}
         </div>
         <div className="map">
-          <svg viewBox="-60 -20 640 680" aria-label="Route of his training across South India">
+          <svg viewBox="-60 -20 640 680" role="img" aria-label="Route of his training across South India">
+            <title>Route of his training across South India</title>
             <g className="grid">
               {gridX.map((x) => <line key={`x${x}`} x1={x} y1={0} x2={x} y2={620} />)}
               {gridY.map((y) => <line key={`y${y}`} x1={0} y1={y} x2={520} y2={y} />)}
