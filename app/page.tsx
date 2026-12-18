@@ -12,6 +12,7 @@ import Questions from "@/components/Questions";
 import Connect from "@/components/Connect";
 import WhatsAppFab from "@/components/WhatsAppFab";
 import Reveal from "@/components/Reveal";
+import Cursor from "@/components/Cursor";
 
 export default function Home() {
   return (
@@ -31,6 +32,7 @@ export default function Home() {
         <Questions />
         <Connect />
       </main>
+      <Cursor />
       <WhatsAppFab />
       <Reveal />
     </>
