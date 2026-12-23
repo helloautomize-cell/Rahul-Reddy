@@ -15,22 +15,22 @@ export const awards: Award[] = [
   { year: "2025", title: "Icon of the Year, Andrology", body: "National Fertility Awards", tag: "National" },
   { year: "2024", title: "Hall of Fame, Andrologist", body: "National Fertility Awards", tag: "National" },
   { year: "2023", title: "Hall of Fame, Andrologist", body: "National Fertility Awards", tag: "National" },
-  { year: "2022", title: "Hall of Fame (Andrologists), South", body: "ETHealthWorld National Fertility Awards", tag: "National", photo: { src: "/img/hof-2022.webp", w: 900, h: 1200 } },
   { year: "2022", title: "Icon of the Year, Andrology", body: "Times Healthcare Awards", tag: "National" },
-  { year: "2021", title: "Dr A.P.J. Abdul Kalam Health and Medical Excellence Award", body: "HITEX, Hyderabad", tag: "Regional", photo: { src: "/img/kalam.webp", w: 450, h: 628 } },
-  { year: "2020", title: "Best Male Fertility Centre in India", body: "Awarded to Androcare by the ETHealthWorld National Fertility Awards, The Economic Times", tag: "To his clinic", clinic: true },
+  { year: "2020", title: "Best Male Fertility Centre in India", body: "Awarded to Androcare, the clinic he founded", tag: "To his clinic", clinic: true },
   { year: "2019", title: "Hall of Fame, Andrologist", body: "National Fertility Awards", tag: "National" },
-  { year: "2017–19", title: "Best Andrologist, Twin States", body: "Times of India, three years running", tag: "Regional" },
-  { year: "2016", title: "Prathibha Puraskar", body: "Presented by the Chief Minister of Andhra Pradesh, Shri N. Chandrababu Naidu", tag: "State", photo: { src: "/img/pratibha.webp", w: 419, h: 710 } },
+  { year: "2019", title: "Best Andrologist, Twin States", body: "Times of India", tag: "Regional" },
+  { year: "2018", title: "Best Andrologist, Twin States", body: "Times of India", tag: "Regional" },
+  { year: "2017", title: "Best Andrologist, Twin States", body: "Times of India", tag: "Regional" },
   { year: "2016", title: "Andrologist of the Year, South India", body: "Zee Tele Healthcare Awards", tag: "Regional" },
-  { year: "2015", title: "Excellence in Andrology Services", body: "Worldwide Achievers Healthcare Awards", tag: "National", photo: { src: "/img/achievers-2015.webp", w: 1200, h: 794 } },
-  { year: "2015, 2017", title: "Vaidya Ratna Award", body: "For medical service", tag: "Service" },
+  { year: "2016", title: "Prathibha Puraskar", body: "In recognition of professional excellence", tag: "State", photo: { src: "/img/pratibha.webp", w: 419, h: 710 } },
+  { year: "2015", title: "Best Andrologist Award", body: "Worldwide Achievers Healthcare Awards", tag: "National", photo: { src: "/img/achievers-2015.webp", w: 1200, h: 794 } },
+  { year: "2015, 2017", title: "Vaidya Ratna Award", body: "In recognition of excellence in medical service", tag: "Service" },
   { year: "2010–11", title: "Best Junior Surgeon Award", body: "Apollo Group", tag: "Training" },
-  { year: "Raj Bhavan", title: "Special felicitation by the Governor of Telangana", body: "Shri Jishnu Dev Varma, for services to andrology", tag: "State" },
+  { year: "Raj Bhavan", title: "Special felicitation by the Hon'ble Governor of Telangana", body: "Shri Jishnu Dev Varma, in recognition of his services and contributions to andrology", tag: "State" },
 ];
 
 export const awardTallies = [
-  { n: "4×", label: "Hall of Fame, National Fertility Awards" },
+  { n: "3×", label: "Hall of Fame, National Fertility Awards" },
   { n: "2×", label: "Icon of the Year, Andrology" },
   { n: "3 yrs", label: "Best Andrologist, Twin States" },
   { n: "1", label: "National award to his clinic" },
@@ -46,9 +46,9 @@ export const numbers = [
 
 export const marquee = [
   "Icon of the Year 2025",
-  "Hall of Fame, four times",
-  "Best Male Fertility Centre in India 2020",
-  "Dr A.P.J. Abdul Kalam Award 2021",
+  "Hall of Fame, three times",
+  "Best Male Fertility Centre in India 2020, to Androcare",
+  "Andrologist of the Year, South India 2016",
   "Prathibha Puraskar 2016",
   "Best Andrologist, Twin States",
 ];
@@ -77,11 +77,11 @@ export const stops: Stop[] = [
 
 export type Service = { name: string; art: "fert" | "micro" | "sex" | "day" | "men"; intro: string; items: string[] };
 export const services: Service[] = [
-  { name: "Fertility", art: "fert", intro: "Seeing the male side of a couple's question clearly, so they can plan with real answers rather than guesses.", items: ["Male fertility clinic", "Semen analysis and sperm DNA tests", "TESA and PESA", "Micro-TESE sperm extraction", "Sperm banking"] },
-  { name: "Microsurgery", art: "micro", intro: "Under the operating microscope, fine structures can be told apart and protected. He uses it for veins, nerves and sperm retrieval.", items: ["Microsurgical selective varicocele ligation", "Varicocele embolization", "Spermatic cord denervation for testicular pain", "Selective dorsal neurectomy for premature ejaculation"] },
-  { name: "Sexual health", art: "sex", intro: "Erection and ejaculation problems, talked through plainly and privately, with treatment matched to the cause.", items: ["Erectile dysfunction", "Premature ejaculation", "Shockwave therapy, four machine types", "PRP therapy", "Peyronie's disease"] },
-  { name: "Implants and surgery", art: "day", intro: "Planned procedures under one roof, most of them as day care.", items: ["Penile implants, including 3-piece inflatable", "Certified centre for Rigicon implants", "Testicular implants", "Stapler, cosmetic circumcision and prepucioplasty", "Hydrocele and hernia repair"] },
-  { name: "Men's health", art: "men", intro: "The conditions men often put off asking about, from pelvic pain to hormones to growing up.", items: ["Prostatitis and CPPS clinic", "Testicular pain clinic", "Pelvic floor therapy (Tesla chair)", "Puberty clinic for boys"] },
+  { name: "Fertility", art: "fert", intro: "Seeing the male side of a couple's question clearly, so they can plan with real answers rather than guesses.", items: ["Male fertility clinic", "Semen analysis and sperm DNA tests", "Sperm retrieval: TESA, PESA and Micro-TESE", "Sperm banking"] },
+  { name: "Microsurgery", art: "micro", intro: "Under the operating microscope, fine structures can be told apart and protected. He uses it for veins, nerves and sperm retrieval.", items: ["Microsurgical selective varicocele ligation", "Varicocele embolization", "Microsurgical spermatic cord denervation for testicular pain", "Penile selective dorsal neurectomy for premature ejaculation"] },
+  { name: "Sexual health", art: "sex", intro: "Erection and ejaculation problems, talked through plainly and privately, with treatment matched to the cause.", items: ["Erectile dysfunction", "Sexual dysfunction", "Premature ejaculation", "Shockwave therapy for erectile dysfunction, Peyronie's disease and prostatitis or CPPS, with four shockwave systems: ED1000 and Renova (Direx), Dornier, and Piezowave 2 (Richard Wolf, Germany)", "PRP (P-shot) for erectile dysfunction"] },
+  { name: "Implants and surgery", art: "day", intro: "Planned procedures under one roof, most of them as day care.", items: ["Penile implant surgery, including the 3-piece inflatable prosthesis with scrotal pump", "Implants used: Rigicon Rigi10, Tactra (Boston Scientific), Tube (Promedon), Zephyr and Shah Prosthesis", "Certified centre for Rigicon implants", "Testicular implants", "Circumcision clinic: stapler, cosmetic and prepucioplasty", "Certified centre for ZSR stapler circumcision", "Hydrocele surgery", "Hernioplasty (meshplasty) for inguinal hernia"] },
+  { name: "Men's health", art: "men", intro: "The conditions men often put off asking about, from pelvic pain to hormones to growing up.", items: ["Prostatitis clinic", "CPPS (chronic pelvic pain) clinic", "Testicular pain clinic", "Pelvic floor therapy (Tesla chair, Kegel chair) for premature ejaculation, prostatitis, seminal vesiculitis and CPPS", "Puberty clinic for boys"] },
 ];
 
 export const questions = [

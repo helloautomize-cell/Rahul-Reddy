@@ -6,7 +6,7 @@ export default function Nav() {
       <div className="wrap">
         <div className="nl cap">
           <a href="#story">Story</a>
-          <a href="#recognition">Recognition</a>
+          <a href="#recognition">Awards</a>
           <a href="#journey">Journey</a>
           <a href="#work">Work</a>
         </div>

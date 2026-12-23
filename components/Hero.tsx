@@ -39,12 +39,12 @@ export default function Hero() {
       <Image
         ref={por}
         className="por"
-        src="/img/hero-full.webp"
-        alt="Dr Rahul Reddy G in a dark suit"
-        width={442}
-        height={1404}
+        src="/img/hero-cutout.webp"
+        alt="Dr Rahul Reddy G in surgical scrubs with a stethoscope, arms folded"
+        width={539}
+        height={720}
         priority
-        sizes="(max-width: 860px) 60vw, 30vw"
+        sizes="(max-width: 860px) 80vw, 45vw"
       />
       <div className="front" ref={front} aria-hidden="true">
         <span>Rahul</span> <span>Reddy</span>

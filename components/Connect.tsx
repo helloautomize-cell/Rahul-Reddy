@@ -19,7 +19,7 @@ export default function Connect() {
           <br />
           talk <i>with Dr Rahul</i>
         </a>
-        <Image className="cnimg" src="/img/folded.webp" alt="Dr Rahul Reddy G, arms folded" width={962} height={1340} sizes="(max-width: 860px) 80vw, 40vw" />
+        <Image className="cnimg" src="/img/hero-cutout.webp" alt="Dr Rahul Reddy G in surgical scrubs, arms folded" width={539} height={720} sizes="(max-width: 860px) 80vw, 40vw" />
         <div className="ways">
           {ways.map((w) => (
             <a key={w.cap} href={w.href} {...(w.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="fd">

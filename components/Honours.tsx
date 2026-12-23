@@ -22,7 +22,7 @@ export default function Honours() {
     <section className="aw" id="recognition" ref={ref} aria-labelledby="recognition-heading">
       <div className="st">
         <div className="lead">
-          <div className="cap">Recognition</div>
+          <div className="cap">Awards &amp; Recognitions</div>
           <h2 className="awh" id="recognition-heading">
             <b>15</b>
             <span>
@@ -30,7 +30,7 @@ export default function Honours() {
               <i>since 2010</i>
             </span>
           </h2>
-          <p>From his training hospital to the National Fertility Awards, each honour shown with the body that gave it and the year.</p>
+          <p>From his training hospital to the National Fertility Awards, each honour shown with the body that gave it and the year, as listed by Dr Rahul Reddy G.</p>
           <div className="tal">
             {awardTallies.map((t) => (
               <div key={t.label}>

@@ -2,14 +2,13 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
 
 const images = [
+  "/img/portrait-awards-wall.webp",
+  "/img/hero-cutout.webp",
   "/img/profile.webp",
-  "/img/folded.webp",
   "/img/consult.webp",
   "/img/microscope.webp",
   "/img/hands.webp",
   "/img/speaking.webp",
-  "/img/hof-2022.webp",
-  "/img/kalam.webp",
   "/img/pratibha.webp",
   "/img/achievers-2015.webp",
 ].map(absoluteUrl);
