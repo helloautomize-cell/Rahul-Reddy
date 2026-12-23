@@ -15,22 +15,22 @@ export const awards: Award[] = [
   { year: "2025", title: "Icon of the Year, Andrology", body: "National Fertility Awards", tag: "National" },
   { year: "2024", title: "Hall of Fame, Andrologist", body: "National Fertility Awards", tag: "National" },
   { year: "2023", title: "Hall of Fame, Andrologist", body: "National Fertility Awards", tag: "National" },
+  { year: "2022", title: "Hall of Fame (Andrologists), South", body: "ETHealthWorld National Fertility Awards", tag: "National", photo: { src: "/img/hof-2022.webp", w: 900, h: 1200 } },
   { year: "2022", title: "Icon of the Year, Andrology", body: "Times Healthcare Awards", tag: "National" },
-  { year: "2020", title: "Best Male Fertility Centre in India", body: "Awarded to Androcare, the clinic he founded", tag: "To his clinic", clinic: true },
+  { year: "2021", title: "Dr. A.P.J. Abdul Kalam Health and Medical Excellence Award", body: "HITEX, Hyderabad", tag: "Regional", photo: { src: "/img/kalam.webp", w: 450, h: 628 } },
+  { year: "2020", title: "Best Male Fertility Centre in India, awarded to Androcare", body: "ETHealthWorld National Fertility Awards, The Economic Times", tag: "To his clinic", clinic: true },
   { year: "2019", title: "Hall of Fame, Andrologist", body: "National Fertility Awards", tag: "National" },
-  { year: "2019", title: "Best Andrologist, Twin States", body: "Times of India", tag: "Regional" },
-  { year: "2018", title: "Best Andrologist, Twin States", body: "Times of India", tag: "Regional" },
-  { year: "2017", title: "Best Andrologist, Twin States", body: "Times of India", tag: "Regional" },
+  { year: "2017–19", title: "Best Andrologist, Twin States, three years running", body: "Times of India", tag: "Regional" },
+  { year: "2016", title: "Prathibha Puraskar", body: "Presented by the Chief Minister of Andhra Pradesh, Shri N. Chandrababu Naidu", tag: "State", photo: { src: "/img/pratibha.webp", w: 419, h: 710 } },
   { year: "2016", title: "Andrologist of the Year, South India", body: "Zee Tele Healthcare Awards", tag: "Regional" },
-  { year: "2016", title: "Prathibha Puraskar", body: "In recognition of professional excellence", tag: "State", photo: { src: "/img/pratibha.webp", w: 419, h: 710 } },
   { year: "2015", title: "Best Andrologist Award", body: "Worldwide Achievers Healthcare Awards", tag: "National", photo: { src: "/img/achievers-2015.webp", w: 1200, h: 794 } },
-  { year: "2015, 2017", title: "Vaidya Ratna Award", body: "In recognition of excellence in medical service", tag: "Service" },
+  { year: "2015, 2017", title: "Vaidya Ratna Award", body: "For medical service", tag: "Service" },
   { year: "2010–11", title: "Best Junior Surgeon Award", body: "Apollo Group", tag: "Training" },
-  { year: "Raj Bhavan", title: "Special felicitation by the Hon'ble Governor of Telangana", body: "Shri Jishnu Dev Varma, in recognition of his services and contributions to andrology", tag: "State" },
+  { year: "Raj Bhavan", title: "Special felicitation by the Hon'ble Governor of Telangana, Shri Jishnu Dev Varma", body: "For services to andrology", tag: "State" },
 ];
 
 export const awardTallies = [
-  { n: "3×", label: "Hall of Fame, National Fertility Awards" },
+  { n: "4×", label: "Hall of Fame, National Fertility Awards" },
   { n: "2×", label: "Icon of the Year, Andrology" },
   { n: "3 yrs", label: "Best Andrologist, Twin States" },
   { n: "1", label: "National award to his clinic" },
@@ -46,9 +46,9 @@ export const numbers = [
 
 export const marquee = [
   "Icon of the Year 2025",
-  "Hall of Fame, three times",
+  "Hall of Fame, four times",
   "Best Male Fertility Centre in India 2020, to Androcare",
-  "Andrologist of the Year, South India 2016",
+  "Dr. A.P.J. Abdul Kalam Award 2021",
   "Prathibha Puraskar 2016",
   "Best Andrologist, Twin States",
 ];

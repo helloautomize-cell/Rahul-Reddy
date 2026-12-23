@@ -67,17 +67,17 @@ const physicianAwards = [
   "Icon of the Year, Andrology, National Fertility Awards, 2025",
   "Hall of Fame, Andrologist, National Fertility Awards, 2024",
   "Hall of Fame, Andrologist, National Fertility Awards, 2023",
+  "Hall of Fame (Andrologists), South, ETHealthWorld National Fertility Awards, 2022",
   "Icon of the Year, Andrology, Times Healthcare Awards, 2022",
+  "Dr. A.P.J. Abdul Kalam Health and Medical Excellence Award, 2021",
   "Hall of Fame, Andrologist, National Fertility Awards, 2019",
-  "Best Andrologist, Twin States, Times of India, 2019",
-  "Best Andrologist, Twin States, Times of India, 2018",
-  "Best Andrologist, Twin States, Times of India, 2017",
-  "Andrologist of the Year, South India, Zee Tele Healthcare Awards, 2016",
+  "Best Andrologist, Twin States, Times of India, 2017 to 2019",
   "Prathibha Puraskar, 2016",
+  "Andrologist of the Year, South India, Zee Tele Healthcare Awards, 2016",
   "Best Andrologist Award, Worldwide Achievers Healthcare Awards, 2015",
   "Vaidya Ratna Award, 2015 and 2017",
   "Best Junior Surgeon Award, Apollo Group, 2010 to 2011",
-  "Special felicitation by the Hon'ble Governor of Telangana, Shri Jishnu Dev Varma, for services to andrology",
+  "Special felicitation by the Governor of Telangana, Raj Bhavan",
 ];
 
 const service = (type: "MedicalTest" | "MedicalProcedure", name: string, path: string) => ({

@@ -41,8 +41,8 @@ export default function Hero() {
         className="por"
         src="/img/hero-cutout.webp"
         alt="Dr Rahul Reddy G in surgical scrubs with a stethoscope, arms folded"
-        width={539}
-        height={720}
+        width={809}
+        height={1080}
         priority
         sizes="(max-width: 860px) 80vw, 45vw"
       />

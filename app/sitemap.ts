@@ -9,6 +9,8 @@ const images = [
   "/img/microscope.webp",
   "/img/hands.webp",
   "/img/speaking.webp",
+  "/img/hof-2022.webp",
+  "/img/kalam.webp",
   "/img/pratibha.webp",
   "/img/achievers-2015.webp",
 ].map(absoluteUrl);

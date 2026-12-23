@@ -24,13 +24,13 @@ export default function Honours() {
         <div className="lead">
           <div className="cap">Awards &amp; Recognitions</div>
           <h2 className="awh" id="recognition-heading">
-            <b>15</b>
+            <b>{N}</b>
             <span>
               honours
               <i>since 2010</i>
             </span>
           </h2>
-          <p>From his training hospital to the National Fertility Awards, each honour shown with the body that gave it and the year, as listed by Dr Rahul Reddy G.</p>
+          <p>From his training hospital to the National Fertility Awards, each honour shown with the body that gave it and the year.</p>
           <div className="tal">
             {awardTallies.map((t) => (
               <div key={t.label}>
@@ -99,7 +99,7 @@ export default function Honours() {
           </ol>
         </div>
 
-        <p className="fine">Award titles appear exactly as conferred. They recognise professional work and are not a comparison with other doctors.</p>
+        <p className="fine">Award titles appear exactly as conferred. They recognise professional work and are not a comparison with other doctors. The certificate from the 2015 Worldwide Achievers awards reads Excellence in Andrology Services.</p>
         <div className="bar"><i /></div>
       </div>
     </section>
